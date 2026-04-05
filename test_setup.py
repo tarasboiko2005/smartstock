@@ -21,6 +21,7 @@ async def seed_data():
             is_active=True
         )
         session.add(test_user)
+        await session.flush()
 
         product_id = uuid.uuid4()
         new_product = ProductModel(
@@ -57,6 +58,12 @@ async def seed_data():
         print(f"Forecast: Should be < 7 days (Low stock alert triggered)")
 
 
+async def main():
+    await init_db()
+    await seed_data()
+    # Explicitly dispose the engine to ensure loops are cleaned up if any
+    await engine.dispose()
+
+
 if __name__ == "__main__":
-    asyncio.run(init_db())
-    asyncio.run(seed_data())
+    asyncio.run(main())

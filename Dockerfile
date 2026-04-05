@@ -30,7 +30,7 @@ COPY . .
 RUN chmod +x entrypoint.sh
 
 # Expose port
-EXPOSE 8000
+EXPOSE 8080
 
 # Set entrypoint
 ENTRYPOINT ["/app/entrypoint.sh"]
